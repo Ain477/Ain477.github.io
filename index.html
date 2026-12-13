@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Amin Islam Nerob portfolio</title>
+<meta name="claude:search" content="A developer portfolio built to look like a dark code editor floating over a live 3D particle landscape, with a rotating 3D particle globe in the hero, 3D tilting service cards with depth and light, with a file explorer for navigation, a working terminal you can type commands into, services written as function calls, a featured browser extension project, a work history drawn as a git log graph, skills as JSON and a contact script. Similar to a VS Code themed personal website or online CV.">
+<meta name="description" content="Al-Amin Islam Nerob, full stack and AI developer in Dhaka. AI chatbots, AI features for SaaS, React, Next.js, Node.js, Laravel and Python.">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('anim');setTimeout(()=>{if(!window.__ok)document.documentElement.classList.remove('anim')},3000)}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--bg:#0b0e12;--pane:#11151b;--pane2:#161b22;--line:#232a33;--ink:#e6edf3;--mute:#9aa6b2;--dim:#6b7681;
+--green:#7ee787;--blue:#79c0ff;--orange:#ffa657;--pink:#ff7b72;--purple:#d2a8ff;--yellow:#f2cc60;--acc:#7ee787;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 30%,rgba(5,7,10,.75) 100%)}
+h1,h2,h3{font-family:var(--mono);line-height:1.1;margin:0;font-weight:700}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+code,.mono{font-family:var(--mono)}
+.k{color:var(--pink)}.s{color:var(--green)}.n{color:var(--orange)}.f{color:var(--purple)}.v{color:var(--blue)}.c{color:var(--dim)}.y{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.win{max-width:1800px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto 1fr auto;border-inline:1px solid var(--line);background:rgba(15,19,25,.84);box-shadow:0 60px 140px -40px rgba(0,0,0,.9),0 0 0 1px rgba(126,231,135,.05)}
+@media(min-width:1400px){.win{margin:32px auto;border:1px solid #273039;border-radius:16px;overflow:clip;min-height:calc(100vh - 64px)}}
+.bar{grid-column:1/-1;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:48px;padding:0 16px;background:rgba(11,14,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--mute)}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.path{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbdl{font:500 13px var(--mono);color:var(--acc);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);border-radius:6px;padding:0 12px;min-height:34px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;margin-left:auto;transition:border-color .2s,background .2s}.tbdl:hover{border-color:var(--acc);background:rgba(255,255,255,.06)}.tbdl+.hire{margin-left:0}@media (max-width:620px){.tbdl span{display:none}.tbdl{padding:0 10px}}.hire{font:600 13px var(--mono);color:#0b0e12;background:var(--acc);border-radius:6px;padding:0 14px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;margin-left:auto}
+aside{border-right:1px solid var(--line);background:rgba(10,13,17,.55);font:14px var(--mono)}
+aside .in{position:sticky;top:48px;padding:16px 0}
+.lbl{padding:0 18px 10px;color:var(--dim);font-size:12px}
+.tree a{display:flex;gap:10px;align-items:center;padding:7px 18px;text-decoration:none;color:var(--mute);border-left:2px solid transparent;min-height:36px}
+.tree a:hover{background:#151a21;color:var(--ink)}
+.tree a.on{color:var(--ink);background:#161c24;border-left-color:var(--acc)}
+.tree a.sub{padding-left:38px}
+.tree b{font-weight:500;width:18px;text-align:center;font-size:12px}
+.side-card{margin:22px 16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:12.5px;line-height:1.7}
+.side-card .s{font-weight:700}
+.tabs{display:none}
+@media(max-width:960px){.win{grid-template-columns:minmax(0,1fr)}aside{display:none}
+.tabs{display:flex;position:sticky;top:48px;z-index:4;overflow-x:auto;background:rgba(11,14,18,.9);border-bottom:1px solid var(--line);font:13px var(--mono)}
+.tabs a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent}.tabs a.on{color:var(--ink);border-bottom-color:var(--acc)}}
+@media(max-width:600px){.path{display:none}}
+main{padding:0 0 40px}
+
+.file{border-bottom:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:10px;padding:0 20px;height:40px;background:rgba(10,13,17,.5);border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--mute)}
+.tab span{color:var(--ink);padding:0 4px;height:100%;display:flex;align-items:center;position:relative}.tab span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc)}
+.body{padding:clamp(24px,4vw,56px) clamp(16px,2.4vw,36px)}
+.h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}
+.h2 .c{font-weight:400}
+.intro{color:var(--mute);max-width:62ch;margin-bottom:32px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:1100px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hi{font:500 15px var(--mono);color:var(--acc);margin-bottom:16px}
+h1{font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.03em}
+.role{font:500 clamp(17px,1.8vw,21px) var(--mono);margin:18px 0;color:var(--blue)}
+.lead{color:var(--mute);font-size:17px;max-width:56ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{font:600 15px var(--mono);display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--pane2);cursor:pointer}
+.btn.go{background:var(--acc);color:#0b0e12;border-color:var(--acc)}
+.btn:hover{border-color:var(--mute)}
+.flags{margin-top:34px;font:15px/1.9 var(--mono);color:var(--mute);padding:16px 18px;border:1px dashed var(--line);border-radius:8px}
+.flags b{color:var(--orange);font-weight:700;font-size:20px}
+
+.stage{position:relative;perspective:1200px}
+#orb{position:absolute;left:50%;top:50%;width:min(720px,150%);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;display:block}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(126,231,135,.22),rgba(121,192,255,.08) 60%,transparent);filter:blur(30px);z-index:0}
+.term{position:relative;z-index:1;background:rgba(7,9,12,.86);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid #2a333d;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(126,231,135,.06),inset 0 1px 0 rgba(255,255,255,.05);font:14px/1.7 var(--mono);transform:rotateX(var(--trx,0deg)) rotateY(var(--try,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.term .t{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1318;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
+.out{padding:16px 18px;height:clamp(320px,42vh,420px);overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .p{color:var(--acc)}.out .p::after{content:" $ ";color:var(--dim)}
+.inp{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.inp label{color:var(--acc);white-space:nowrap}
+.inp input{flex:1;background:transparent;border:0;color:var(--ink);font:16px var(--mono);outline:none;min-height:30px}
+.inp:focus-within{background:#0c1015}
+.cur{display:inline-block;width:9px;height:17px;background:var(--acc);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.chipsrow{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+.chipsrow button{font:13px var(--mono);color:var(--mute);background:#10151b;border:1px solid var(--line);border-radius:6px;min-height:34px;padding:0 10px;cursor:pointer}
+.chipsrow button:hover{color:var(--ink);border-color:var(--mute)}
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{--x:50%;--y:0%;--rx:0deg;--ry:0deg;position:relative;border-radius:20px;padding:26px;display:flex;flex-direction:column;transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+background:linear-gradient(165deg,#161d26 0%,#0e1319 50%,#0a0e13 100%) padding-box,linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 38%,rgba(255,255,255,.02) 62%,rgba(126,231,135,.22)) border-box;border:1px solid transparent;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -32px rgba(0,0,0,.85);transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 50px 90px -30px rgba(0,0,0,.95),0 0 70px -24px rgba(126,231,135,.4)}
+.tile>*{position:relative;z-index:1;transform:translateZ(var(--z,0px))}
+.tile .ico{--z:14px}.tile .demo,.tile .diff{--z:10px}
+.tile .glow{position:absolute;inset:0;z-index:0;border-radius:inherit;transform:none;pointer-events:none;background:radial-gradient(420px circle at var(--x) var(--y),rgba(126,231,135,.14),transparent 45%);opacity:0;transition:opacity .35s}
+.tile .glare{position:absolute;inset:0;z-index:3;border-radius:inherit;transform:translateZ(16px);pointer-events:none;background:radial-gradient(520px circle at var(--x) var(--y),rgba(255,255,255,.09),transparent 40%);opacity:0;transition:opacity .35s}
+.tile:hover .glow,.tile:hover .glare{opacity:1}
+.tile::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;transform:translateZ(1px);
+background:conic-gradient(from var(--a),transparent 0 64%,var(--acc) 79%,var(--blue) 87%,transparent 95%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s}
+.tile:hover::after,.tile.big::after{opacity:1}
+html.anim .tile::after{animation:spin 6s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.tile.big{padding:32px}
+.bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bento .tile{grid-column:span 2}
+.bento .tile.big,.bento .tile.wide{grid-column:span 3}
+@media(max-width:1100px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .tile{grid-column:auto}.bento .tile.big,.bento .tile.wide{grid-column:span 2}}
+@media(max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.bento .tile,.bento .tile.big,.bento .tile.wide{grid-column:auto}}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(140deg,rgba(126,231,135,.16),rgba(121,192,255,.10));border:1px solid #2b3a33}
+.ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font:600 clamp(19px,1.6vw,22px)/1.25 var(--sans);letter-spacing:-.01em;margin-bottom:8px}
+.tile.big h3{font-size:clamp(24px,2.4vw,32px);font-family:var(--mono);font-weight:700;letter-spacing:-.02em}
+.tile p{color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.tags span{font:12.5px var(--mono);color:#b9c4cf;padding:3px 9px;border-radius:999px;background:#1a2129;border:1px solid #262f39}
+.kick{font:500 13px var(--mono);color:var(--acc);margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.demo{margin:22px 0 4px;padding:16px;border-radius:14px;background:#07090c;border:1px solid #1f2730;display:grid;gap:10px;font-size:14.5px}
+.bub{max-width:88%;padding:10px 13px;border-radius:12px;line-height:1.5}
+.bub.u{justify-self:end;background:#1f6f3b;color:#eafff0;border-bottom-right-radius:4px}
+.bub.a{background:#161c24;border-bottom-left-radius:4px}
+.cite{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cite span{font:12px var(--mono);color:var(--blue);border:1px solid #23415e;border-radius:6px;padding:2px 7px}
+.diff{margin:20px 0 4px;border-radius:12px;background:#07090c;border:1px solid #1f2730;font:13.5px/1.75 var(--mono);padding:12px 0;overflow-x:auto}
+.diff div{padding:0 16px;white-space:pre}
+.diff .ad{background:rgba(46,160,67,.14);color:#aff5b4}.diff .rm{background:rgba(248,81,73,.12);color:#ffb3ad}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+html.anim .file.in .demo .bub{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+html.anim .file.in .demo .bub:nth-child(1){animation-delay:.5s}html.anim .file.in .demo .bub:nth-child(2){animation-delay:1.1s}html.anim .file.in .demo .bub:nth-child(3){animation-delay:1.8s}
+html.anim .file.in .diff div{animation:pop .4s ease both;animation-delay:calc(var(--d)*120ms + .6s)}
+html.anim .tile.rv{transform:perspective(1100px) translateY(46px) rotateX(-22deg) scale(.96);transform-origin:50% 100%;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .4s;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s}
+html.anim .file.in .tile.rv{transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry))}
+html.anim .tile.rv.tilting,html.anim .tile.rv.settled.tilting{transition:transform .12s ease-out,box-shadow .4s;transition-delay:0s}
+html.anim .tile.rv.settled{transition-delay:0s}
+.tile.tilting{transition:transform .12s ease-out,box-shadow .4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px);align-items:stretch}
+@media(max-width:1100px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plist{grid-template-columns:minmax(0,1fr)}}
+.proj{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,13,17,.55)}
+.proj>div:last-child{display:flex;flex-direction:column;flex:1}
+.proj .btn{align-self:flex-start;margin-top:auto;min-height:36px;padding:0 14px;font-size:13px}
+.stk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.stk span{font:12px/1 var(--mono);color:var(--green);background:#07090c;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.tab span+span{color:var(--dim)}.tab span+span::after{display:none}
+.shot img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:top center}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0e1217}
+.shot .code{margin:0;aspect-ratio:16/8;overflow:hidden;padding:14px 16px;font:12.5px/1.7 var(--mono);color:var(--mute);background:#07090c;white-space:pre}
+.shot .code .k{color:var(--pink)}.shot .code .s{color:var(--blue)}.shot .code .f{color:var(--purple)}.shot .code .c{color:var(--dim)}.shot .code .p{color:var(--acc)}.shot .code .a{color:var(--orange)}
+#projects .tab{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#projects .tab span{flex:none;white-space:nowrap}
+.proj .priv{align-self:flex-start;margin-top:auto;font:12px var(--mono);color:var(--dim);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.shot .t{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--dim)}
+.shot .url{flex:1;background:#07090c;border-radius:6px;padding:4px 10px;color:var(--mute)}
+.proj h3{font-size:clamp(17px,1.5vw,20px);line-height:1.25;margin:4px 0 6px}
+.proj .mono.s{font-size:12px}
+.proj p{color:var(--mute);font-size:14px;line-height:1.55;margin:0}
+.proj ul{list-style:none;padding:0;margin:10px 0;color:var(--mute);font-size:13.5px}
+.proj li{padding-left:20px;position:relative;margin:4px 0;line-height:1.45}
+.rstat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 20px;font-family:var(--mono);color:var(--mute)}
+.rstat b{font-size:clamp(28px,3vw,36px);color:var(--yellow)}
+.rstat .btn{min-height:36px;padding:0 14px;font-size:13px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rvw{margin:0;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(10,13,17,.55)}
+.rvw .stars{color:var(--yellow);letter-spacing:2px;font-size:14px}
+.rvw blockquote{margin:0;color:var(--ink);font-size:14.5px;line-height:1.55;flex:1}
+.rvw figcaption{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--dim)}
+.rvw figcaption b{font:600 13.5px var(--mono);color:var(--ink)}
+.rgrid .more{display:none}.rgrid.all .more{display:flex}
+#rmore{margin-top:16px;min-height:38px;padding:0 16px;font-size:13px}
+.proj li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-family:var(--mono)}
+pre{margin:0 0 22px;background:#07090c;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.7 var(--mono);overflow-x:auto}
+
+.cm{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;position:relative;padding-bottom:26px;font-family:var(--mono)}
+.cm::before{content:"";position:absolute;left:13px;top:18px;bottom:-4px;width:2px;background:var(--line)}
+.cm:last-child::before{display:none}
+.cm .dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--blue);background:var(--pane);margin:4px 0 0 6px;position:relative;z-index:1}
+.cm.head .dot{border-color:var(--acc);background:var(--acc)}
+.meta{font-size:13px;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta .hash{color:var(--yellow)}.meta .plink{color:var(--acc);text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:1px 9px;font-size:12px;transition:border-color .2s}.meta .plink:hover{border-color:var(--acc)}
+.ref{color:var(--acc);border:1px solid #2c4a34;border-radius:4px;padding:0 6px}
+.cm h3{font:600 18px/1.35 var(--sans);margin:4px 0 2px}
+.cm h3 em{font-style:normal;color:var(--mute);font-weight:400}
+.cm ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font:15px/1.6 var(--sans)}
+.span{height:6px;border-radius:3px;background:#1b222b;margin-top:10px;position:relative;max-width:520px}
+.span i{position:absolute;top:0;height:100%;border-radius:3px;background:var(--blue)}
+.cm.head .span i{background:var(--acc)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.two>pre{margin:0}
+.two .cert{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.two .cert>.mono{flex-basis:100%}
+.two .cert .big{margin:0}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.cert{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--pane2)}
+.cert .big{font:800 44px/1 var(--mono);color:var(--acc);margin:10px 0}
+.cert p{color:var(--mute)}
+.cert strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:1100px){.ct{grid-template-columns:minmax(0,1fr)}}
+.ct .lead{margin:14px 0 24px}
+.wa{display:inline-flex;align-items:center;gap:8px;margin:0 10px 14px 0;vertical-align:top}
+.fab{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;flex-direction:row;align-items:center;gap:10px;white-space:nowrap;transition:opacity .3s,transform .3s}
+.fab.off{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.fab a{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border-radius:999px;font:600 14px var(--mono);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.fab a:hover{transform:translateY(-2px)}
+.fab a svg{flex:none}
+.fab .f-wa{background:#25d366;color:#06140b}
+.fab .f-bk{background:var(--pane2);color:var(--acc);border:1px solid var(--line)}
+@media(max-width:620px){.fab{bottom:14px;gap:8px}.fab a{height:44px;padding:0 14px 0 12px;font-size:13px;gap:7px}}@media(max-width:360px){.fab a{width:50px;height:50px;padding:0;justify-content:center}.fab a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.fab{display:none}}
+.mail{display:inline-flex;gap:10px;align-items:center;vertical-align:top;margin:0 0 14px}
+.mail .book{gap:9px;color:var(--acc)}.btn.dl{gap:8px}.btn.dl svg{flex:none}.mail .book svg{flex:none}
+.sh{background:#07090c;border:1px solid var(--line);border-radius:12px;font:14px/1.9 var(--mono);padding:16px 18px}
+.sh a{color:var(--blue);text-decoration:none}.sh a:hover{text-decoration:underline}
+.sh .row{display:flex;gap:10px;flex-wrap:wrap}
+.status{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;align-items:center;min-height:30px;padding:4px 14px;background:#0f3d24;color:#c9f5d4;font:12.5px var(--mono)}
+.status span:last-child{margin-left:auto}
+
+/* motion: only with html.anim (set when the viewer allows motion) */
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--acc),var(--blue))}
+.bar{position:sticky}
+.ln{display:inline-block}
+html.anim .rv{opacity:0;transform:translateY(18px);filter:blur(5px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease;transition-delay:calc(var(--i,0)*80ms)}
+html.anim .tile.rv,html.anim .ln.rv,html.anim .stage.rv{filter:none}
+html.anim .file.in .rv{opacity:1;transform:none;filter:none}
+html.anim .ln.rv{transform:translateX(-10px);transition-duration:.35s;transition-delay:calc(var(--i,0)*45ms + 200ms)}
+html.anim .tab span::after{transform:scaleX(0);transform-origin:left;transition:transform .7s ease .1s}
+html.anim .file.in .tab span::after{transform:none}
+html.anim .cm::before{transform:scaleY(0);transform-origin:top;transition:transform .5s ease;transition-delay:calc(var(--i,0)*120ms + 250ms)}
+html.anim .file.in .cm::before{transform:none}
+html.anim .cm .dot{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i,0)*120ms + 150ms)}
+html.anim .file.in .cm .dot{transform:none}
+html.anim .span i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*120ms + 400ms)}
+html.anim .file.in .span i{transform:none}
+html.anim .cm.head .dot{animation:pulse 2.4s ease-out 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(126,231,135,.55)}70%,100%{box-shadow:0 0 0 12px rgba(126,231,135,0)}}
+html.anim .proj li::before{display:inline-block;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+html.anim .file.in .proj li:nth-child(1)::before{transform:none;transition-delay:.7s}
+html.anim .file.in .proj li:nth-child(2)::before{transform:none;transition-delay:.9s}
+html.anim .file.in .proj li:nth-child(3)::before{transform:none;transition-delay:1.1s}
+.shot .url{position:relative;overflow:hidden}
+html.anim .shot .url::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;opacity:1;transition:transform 1.1s ease .3s,opacity .4s ease 1.5s}
+html.anim .file.in .shot .url::after{transform:none;opacity:0}
+html.anim .side-card .s{animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){html.anim .tile.rv,html.anim .rv,html.anim .tab span::after,html.anim .cm::before,html.anim .cm .dot,html.anim .span i{opacity:1!important;transform:none!important;transition:none!important}html.anim *{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div>
+<div class="win" id="top">
+  <div class="bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="path">alamin@dhaka: ~/portfolio</div><div id="prog" aria-hidden="true"></div>
+    <a class="tbdl" href="Al-Amin-Islam-Nerob-Resume.pdf" download aria-label="Download resume"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Resume</span></a><a class="hire" href="#contact">./hire-me</a>
+  </div>
+
+  <aside><div class="in">
+    <div class="lbl">EXPLORER · portfolio</div>
+    <nav class="tree" id="tree" aria-label="Sections">
+      <a href="#readme"><b class="v">i</b>README.md</a>
+      <a href="#services"><b class="y">ts</b>services.ts</a>
+      <a href="#projects"><b class="n">▸</b>projects/</a>
+      <a href="#fxpeek" class="sub" data-sub><b class="s">md</b>fxpeek.md</a>
+      <a href="#autopatient" class="sub" data-sub><b class="s">md</b>autopatient.md</a>
+      <a href="#dermacare" class="sub" data-sub><b class="s">md</b>dermacare.md</a>
+      <a href="#drlast" class="sub" data-sub><b class="s">md</b>dr-last.md</a>
+      <a href="#devtagger" class="sub" data-sub><b class="s">md</b>devtagger.md</a>
+      <a href="#devhost" class="sub" data-sub><b class="s">md</b>devhost.md</a>
+      <a href="#reviews"><b class="y">★</b>reviews.md</a>
+      <a href="#experience"><b class="f">⎇</b>experience.log</a>
+      <a href="#skills"><b class="y">{}</b>skills.json</a>
+      <a href="#contact"><b class="s">$</b>contact.sh</a>
+    </nav>
+    <div class="side-card"><span class="s">● available</span><br>Freelance and remote work. US business hours, flexible if needed.</div>
+  </div></aside>
+
+  <main>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#readme">README.md</a><a href="#services">services.ts</a><a href="#projects">projects/</a><a href="#reviews">reviews.md</a><a href="#experience">experience.log</a><a href="#skills">skills.json</a><a href="#contact">contact.sh</a>
+    </nav>
+
+    <section class="file" id="readme">
+      <div class="tab"><span>README.md</span></div>
+      <div class="body hero">
+        <div>
+          <p class="hi">// hello, world. I'm</p>
+          <h1 id="name" aria-label="Al-Amin Islam Nerob">Al-Amin Islam Nerob</h1>
+          <p class="role">&gt; Full stack &amp; AI developer</p>
+          <p class="lead">I build web apps and put AI to work inside them: chatbots that answer from your own documents, OpenAI and Claude features for the SaaS you already run, and full stack apps in React, Next.js, Node.js, Laravel and Python. 10+ years of shipping, including over a year as a full stack engineer at HighLevel.</p>
+          <div class="cta"><a class="btn go" href="#contact">Start a project</a><a class="btn" href="#projects">View my work</a><a class="btn dl" href="Al-Amin-Islam-Nerob-Resume.pdf" download><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a></div>
+          <div class="flags"><span class="k">const</span> <span class="v">stats</span> = { years: <b data-to="10" data-suf="+">10+</b>, projects: <b data-to="150" data-suf="+">150+</b>, rating: <b data-to="4.9" data-dec="1" data-suf="★">4.9★</b> }<br><span class="c">// years building · freelance projects · Fiverr rating</span></div>
+        </div>
+        <div class="stage">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <div class="term" aria-label="Interactive terminal">
+            <div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>zsh: try a command</div>
+            <div class="out" id="out" aria-live="polite"><span class="p">alamin</span>whoami
+Al-Amin Islam Nerob · full stack &amp; AI developer · Dhaka, Bangladesh
+
+<span class="p">alamin</span>cat stack.txt
+React · Next.js · TypeScript · Node.js · Laravel · Python · React Native
+
+<span class="p">alamin</span>ls ./ships
+ai-chatbots  ai-for-saas  ai-agents  ai-app-fixes  saas-mvps  mobile-apps  web-apps
+
+<span class="c"># type "help" or tap a command below</span>
+</div>
+            <div class="chipsrow" id="quick"></div>
+            <form class="inp" id="form"><label for="cmd">alamin $</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="help"><span class="cur" aria-hidden="true"></span></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="file" id="services">
+      <div class="tab"><span>services.ts</span></div>
+      <div class="body">
+        <h2 class="h2"><span class="k">export</span> services<span class="c">()</span></h2>
+        <p class="intro">What I can build for you. Every project starts with a short plan and a fixed price or estimate before I write code, and you own clean, documented code at the end.</p>
+        <div class="bento" id="svc"></div>
+      </div>
+    </section>
+
+    <section class="file" id="projects">
+      <div class="tab"><span>projects/fxpeek.md</span><span>projects/autopatient.md</span><span>projects/dermacare.md</span><span>projects/dr-last.md</span><span>projects/devtagger.md</span><span>projects/devhost.md</span></div>
+      <div class="body">
+        <h2 class="h2">projects<span class="c">/</span></h2>
+        <p class="intro">A product I built and own, a SaaS product I worked on as an engineer, custom integrations for two clinics, and two developer tools I made.</p>
+        <div class="plist">
+        <article class="proj" id="fxpeek">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">getfxpeek.com</span></div>
+            <img src="fxpeek-shot.jpg" alt="The FxPeek website, showing prices on a shopping page converted into another currency" width="1280" height="720" loading="lazy"></div>
+          <div>
+            <span class="mono s">own product · 2026</span>
+            <h3>FxPeek: a currency converter browser extension</h3>
+            <p>FxPeek converts foreign prices on any webpage, right on the page, without breaking the layout or opening a new tab. I designed, built and shipped the extension and its website, and it now has over 1.18K users.</p>
+            <ul><li>Hover to see the rate, or highlight any number to convert it</li><li>Conversion runs on the device, with no page addresses sent anywhere</li><li>Free tier plus a one-time Pro unlock</li></ul>
+<div class="stk" aria-label="Tech stack"><span>TypeScript</span><span>React</span><span>WXT</span><span>Tailwind CSS</span><span>Cloudflare</span></div>
+            <a class="btn go" href="https://getfxpeek.com" target="_blank" rel="noopener">open getfxpeek.com ↗</a>
+          </div>
+        </article>
+        <article class="proj" id="autopatient">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">autopatient.com</span></div>
+            <img src="autopatient-shot.jpg" alt="The autoPatient website, a marketing and CRM platform for clinics" width="1280" height="720" loading="lazy"></div>
+          <div>
+            <span class="mono s">software engineer · 2024 – 2025</span>
+            <h3>autoPatient: marketing software for clinics</h3>
+            <p>autoPatient is a healthcare marketing SaaS that helps clinics win and keep patients. I worked on the product as a software engineer from June 2024 to April 2025, remotely.</p>
+            <ul><li>Custom booking widgets and landing pages</li><li>REST API integrations and real-time features with Socket.io</li><li>Backend services in AdonisJS</li></ul>
+<div class="stk" aria-label="Tech stack"><span>Node.js</span><span>AdonisJS</span><span>Socket.io</span><span>REST APIs</span></div>
+            <a class="btn go" href="https://www.autopatient.com" target="_blank" rel="noopener">open autopatient.com ↗</a>
+          </div>
+        </article>
+        <article class="proj" id="dermacare">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">dermacare.at</span></div>
+            <img src="dermacare-shot.jpg" alt="The Dermacare website, an aesthetic and skin treatment institute in Vienna" width="1280" height="720" loading="lazy"></div>
+          <div>
+            <span class="mono s">client project · custom integration</span>
+            <h3>Dermacare: GoHighLevel and MobiMed integration</h3>
+            <p>Dermacare runs aesthetic and skin treatment institutes in Vienna, Austria. I built a custom integration for them in Node.js and TypeScript that connects GoHighLevel with MobiMed, the practice software they use.</p>
+<div class="stk" aria-label="Tech stack"><span>Node.js</span><span>TypeScript</span><span>BullMQ</span><span>Socket.io</span><span>PostgreSQL</span><span>REST APIs</span><span>GoHighLevel</span><span>MobiMed</span></div>
+            <a class="btn go" href="https://www.dermacare.at" target="_blank" rel="noopener">open dermacare.at ↗</a>
+          </div>
+        </article>
+        <article class="proj" id="drlast">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">dr-last.de</span></div>
+            <img src="drlast-shot.jpg" alt="The website of Dr. Jasmin Last, a private practice for aesthetic medicine near Potsdam" width="1280" height="720" loading="lazy"></div>
+          <div>
+            <span class="mono s">client project · custom integration</span>
+            <h3>Dr. Jasmin Last: MobiMed to phone contact sync</h3>
+            <p>Dr. Jasmin Last runs a private practice for aesthetic medicine in Werder, near Potsdam, Germany. We built an integration that syncs patients from MobiMed, the practice software, into the practice's phone system as contacts.</p>
+<div class="stk" aria-label="Tech stack"><span>MobiMed</span><span>Phone system integration</span><span>Contact sync</span></div>
+            <a class="btn go" href="https://dr-last.de" target="_blank" rel="noopener">open dr-last.de ↗</a>
+          </div>
+        </article>
+        <article class="proj" id="devtagger">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">@ain477/devtagger</span></div>
+<pre class="code" aria-label="devtagger setup example"><span class="c">// vite.config.ts</span>
+<span class="k">import</span> { <span class="f">vmtagsPlugin</span> } <span class="k">from</span> <span class="s">'@ain477/devtagger/vite'</span>
+
+plugins: [react(), <span class="f">vmtagsPlugin</span>({ prefix: <span class="s">'vm'</span> })]
+
+<span class="c">// in the browser, every element gets</span>
+&lt;button <span class="a">data-vm-path</span>=<span class="s">"components/Nav.tsx"</span>
+        <span class="a">data-vm-line</span>=<span class="s">"4"</span>&gt;</pre></div>
+          <div>
+            <span class="mono s">own developer tool · 2025</span>
+            <h3>devtagger: component tagging for Vite and Next.js</h3>
+            <p>A build plugin that adds data attributes to every JSX and TSX element during development, so debugging and visual editing tools can find the file and line behind any element on the page.</p>
+            <ul><li>Works with Vite and with Next.js on Turbopack</li><li>Skips React Three Fiber and Drei components</li><li>On in development only, with filters for which files to tag</li></ul>
+<div class="stk" aria-label="Tech stack"><span>TypeScript</span><span>Vite</span><span>Next.js</span><span>Turbopack</span><span>rslib</span></div>
+            <span class="priv">private repo · code on request</span>
+          </div>
+        </article>
+        <article class="proj" id="devhost">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">brew tap Ain477/devhost</span></div>
+<pre class="code" aria-label="devhost commands"><span class="p">$</span> brew tap Ain477/devhost
+<span class="p">$</span> brew install devhost
+
+<span class="p">$</span> devhost         <span class="c"># add domain → port</span>
+<span class="p">$</span> devhost list
+<span class="p">$</span> devhost remove
+
+<span class="c"># Wrangler on 8787, open it at</span>
+<span class="s">https://backend.aincoder.local</span></pre></div>
+          <div>
+            <span class="mono s">own developer tool</span>
+            <h3>devhost: local domains over HTTPS on macOS</h3>
+            <p>A command line tool that maps a local domain to a local port over HTTP or HTTPS. One background service listens on ports 80 and 443, so no terminal has to stay open.</p>
+            <ul><li>Installs with Homebrew from my own tap</li><li>Sets up the hosts file and the certificate in one step</li><li>Add, list and remove domains from one command</li></ul>
+<div class="stk" aria-label="Tech stack"><span>JavaScript</span><span>Homebrew</span><span>macOS launchd</span><span>HTTPS</span></div>
+            <span class="priv">private repo · code on request</span>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="file" id="reviews">
+      <div class="tab"><span>reviews.md</span></div>
+      <div class="body">
+        <h2 class="h2">cat <span class="c">reviews.md</span></h2>
+        <p class="intro">What clients wrote about my work on Fiverr and Upwork.</p>
+        <div class="rstat"><b><span data-to="4.8" data-dec="1">4.8</span><span class="c">/5</span></b><span>average rating from <span data-to="122">122</span> Fiverr reviews</span><a class="btn" href="https://www.fiverr.com/aincoder" target="_blank" rel="noopener">read them on Fiverr ↗</a></div>
+        <div class="rgrid" id="rgrid">
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“It was a pleasure to work with Nerob over the last few months. He was able to complete things for our business that I didn't even think were possible. The automation work he completed on our funnel and webinar process is priceless and has had a huge impact on our company. I would highly recommend Nerob to anyone who wants to automate a part of their business or needs any web development work completed.”</blockquote><figcaption><b>John Donnachie</b><span>Upwork · Sep 2018</span></figcaption></figure>
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Working with Alamin was great, he worked tirelessly to complete tax integration live in ClickFunnels which required a cutom javascript be written. Alamin made sure everything was completed even after 3 rounds of testing. He was great at communicating via Upwork and always accessible for questions and chat on skype. I will be using him again for other projects.”</blockquote><figcaption><b>Eric Pezik</b><span>Upwork · May 2018</span></figcaption></figure>
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Al-Amin Islam delivered FANTASTIC work by transforming my Google Sheets into seamless data tables! His expertise and professionalism shone through every aspect of the project, along with his exceptional cooperation and proactive communication. I highly recommend his work and know I will be back for more!”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · United States · Mar 2025</span></figcaption></figure>
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Alamin saved my day! In my company I am the technical person. Since I do not know everything, I really appreciate to have Alamin help me on such a short notice. We just agreed on the terms, and talked on skype. Before I knew it he had fixed a problem I have been procrastinating for ages. I had a cup of coffe, he did all the work. Great to work with :)”</blockquote><figcaption><b>Paul Hetland</b><span>Upwork · Feb 2018</span></figcaption></figure>
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Al-Amin Islam is an outstanding software developer! His professionalism, code expertise, and attention to detail are top-notch. He went above and beyond, cooperating well and delivering quickly. I'm very happy with his work and appreciated his on-the-spot changes!”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · Curaçao · Jul 2024</span></figcaption></figure>
+          <figure class="rvw"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“GREAT to work with! Communicates well. Timely. Polite. Works to understand what you need then goes about getting it done. I will be hiring again!!! Don't hesitate!”</blockquote><figcaption><b>Chris Lowrey</b><span>Upwork · Sep 2017</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“If you need anything GHL related, he's your guy! Nobody else was able to do the custom request we needed”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · Canada · Dec 2025</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Alamin was professional, straightforward, communicative and got the job done very efficiently! Thank you Alamin - I will be back!”</blockquote><figcaption><b>James Savile</b><span>Upwork · Oct 2017</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Hands down the best dev I’ve ever worked with. Understands project concepts very well and delivered a great work.”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · Lithuania · Apr 2022</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Alamin did a great job on time! His communication was excellent and he was very helpful and responsive to my questions.”</blockquote><figcaption><b>Adrian Hughes</b><span>Upwork · Sep 2018</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I hired this contractor for a particular job, a very unique one and he was not only able to get the job done but did it very fast and exactly as I wanted. Highly recommend. I will be hiring again in the future.”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · United States · Oct 2024</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Really smart and great coder. Worked very well with him. Prompt with communications as well. Thanks.”</blockquote><figcaption><b>CW Martin</b><span>Upwork · Nov 2018</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Pleasure to have you do work for us Alamin! We will have more work coming your way in the near future!”</blockquote><figcaption><b>Eric Rubianes</b><span>Upwork · Sep 2018</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Warning: hire this man before he gets fully booked a true legend!”</blockquote><figcaption><b>Fiverr client</b><span>Fiverr · Australia · Jan 2024</span></figcaption></figure>
+          <figure class="rvw more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Job well done. It took a little while to figure out what was going on to make everything work, but it was ultimately done and all goals were met.”</blockquote><figcaption><b>Jonathan Math</b><span>Upwork · Apr 2017</span></figcaption></figure>
+        </div>
+        <button class="btn" type="button" id="rmore" aria-expanded="false">show all 15 reviews</button>
+      </div>
+    </section>
+
+    <section class="file" id="experience">
+      <div class="tab"><span>experience.log</span></div>
+      <div class="body">
+        <h2 class="h2">git log <span class="c">--career</span></h2>
+        <p class="intro">Remote product work for SaaS companies, plus freelance projects since 2010. The bar under each entry shows where it sits between 2010 and today.</p>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <section class="file" id="skills">
+      <div class="tab"><span>skills.json</span></div>
+      <div class="body">
+        <h2 class="h2">skills<span class="c">.json</span></h2>
+        <p class="intro">The tools I work with every week.</p>
+        <div class="two">
+          <pre id="json" aria-label="Skills"></pre>
+          <div class="cert"><span class="mono c">// certification</span><div class="big">Top <span data-to="10" data-suf="%">10%</span></div><p><strong>TypeScript Programming Coder</strong>Certified by credmark, June 2025</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="file" id="contact">
+      <div class="tab"><span>contact.sh</span></div>
+      <div class="body ct">
+        <div>
+          <h2 class="h2">./contact<span class="c">.sh</span></h2>
+          <p class="lead">Tell me what you're building. Send a few lines about your app or idea and I'll reply with a short plan and a price. I work US business hours and can adjust if you need.</p>
+          <a class="btn go wa" href="https://wa.link/ua5c1d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>chat on WhatsApp ↗</a>
+          <div class="mail"><a class="btn book" href="https://calendar.app.google/KUWabADGgKLmZuZp6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>schedule a call ↗</a><a class="btn dl" href="Al-Amin-Islam-Nerob-Resume.pdf" download><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a></div>
+        </div>
+        <div class="sh" id="links"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status"><span>⎇ main</span><span>● open to freelance &amp; remote work</span><span>© 2026 Al-Amin Islam Nerob</span><span>UTF-8 · TypeScript</span></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const svc=[
+ ["build","AIChatbot","docs","Chatbots that answer from your documents","Trained on your PDFs, website or database, with sources in every answer, for your site, WhatsApp or app."],
+ ["add","AIFeatures","yourSaaS","OpenAI and Claude features in the app you have","Smart search, summaries, content generation and data extraction, with usage limits and cost controls."],
+ ["build","AIAgent","workflow","AI agents and workflow automation","Agents that work with your tools and data, plus automations in n8n, Zapier or custom code."],
+ ["fix","AIBuiltApp","repo","Fixes for apps made with Cursor, Lovable or Bolt","Bugs fixed, security holes closed, login and payments added, and launched on your domain."],
+ ["ship","SaaSMVP","idea","SaaS MVPs people can pay for","Next.js or Laravel with signup, team accounts, Stripe subscriptions and an admin dashboard."],
+ ["build","MobileApp","idea","Mobile apps with React Native","iOS and Android apps from one codebase, with login, push notifications, payments and app store release."],
+ ["build","WebApp","spec","Full stack web apps and dashboards","React or Next.js with TypeScript, a Node.js API, login, roles and an admin panel, deployed."],
+ ["tune","AIModel","data","AI model fine-tuning","Open-source or OpenAI models fine-tuned on your own data, tested against the base model before launch."],
+ ["connect","APIs","systems","API integrations and data sync","Connect your CRM, practice software, payments or phone system, with queues and retries so nothing is lost."],
+ ["build","PythonAITool","task","Python AI tools with FastAPI","Document summarizers, data extraction and AI APIs with a simple web interface."],
+ ["build","DesktopApp","app","Desktop apps with Tauri","Small, fast apps for Windows, macOS and Linux, built with React and Tauri, with auto updates."],
+ ["code","GoHighLevel","agency","GoHighLevel custom coding","Custom code, API integrations, webhooks and marketplace apps for HighLevel agencies and their clients."],
+ ["extend","Laravel","app","Laravel and PHP fixes, features and APIs","Errors and slow pages fixed, new modules, Stripe and third-party API integrations."],
+ ["build","WPPlugin","need","Custom WordPress plugins and WooCommerce features","Settings pages, custom post types, checkout rules and connections to your other tools."]
+];
+const I={web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M13 14l2 2-2 2"/>',saas:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',fix:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',py:'<path d="M4 17l6-5-6-5M12 19h8"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',desk:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',tune:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',api:'<path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/>'};
+const extra=[null,null,['agent',['OpenAI','Claude','n8n','Zapier']],['fix',['Supabase','Auth','Stripe','Deploy']],['saas',['Next.js','Laravel','Stripe']],['phone',['React Native','Expo','TypeScript']],['web',['React','Next.js','TypeScript','Node.js']],['tune',['Python','OpenAI','Hugging Face']],['api',['Node.js','BullMQ','PostgreSQL','Webhooks']],['py',['Python','FastAPI','OpenAI']],['desk',['Tauri','React','TypeScript']],['code',['HighLevel','Node.js','REST APIs','Webhooks']],['db',['Laravel','PHP','REST APIs']],['plug',['WordPress','WooCommerce','PHP']]];
+const tag=a=>`<div class="tags">${a.map(t=>`<span>${t}</span>`).join('')}</div>`;
+const fx='<span class="glow" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span>';
+$('svc').innerHTML=`<article class="tile big">${fx}<div class="kick">most requested</div><h3>${svc[0][3]}</h3><p>${svc[0][4]}</p>
+<div class="demo" aria-label="Example chatbot conversation"><div class="bub u">Can I move my booking to another clinic?</div><div class="bub a">Yes, up to 24 hours before the appointment, from the Bookings page.<div class="cite"><span>booking-policy.pdf · p.3</span><span>FAQ</span></div></div><div class="bub u">And after that?</div></div>
+<p class="note">Example conversation: every answer shows its sources.</p>${tag(['RAG','OpenAI','Claude','WhatsApp','Website widget'])}</article>
+<article class="tile wide">${fx}<div class="kick">for existing products</div><h3>${svc[1][3]}</h3><p>${svc[1][4]}</p>
+<div class="diff" aria-label="Example code change"><div class="rm" style="--d:0">- const summary = ticket.body.slice(0, 140)</div><div class="ad" style="--d:1">+ const summary = await ai.summarize(ticket.body)</div><div class="ad" style="--d:2">+ await usage.track(user.id, summary.tokens)</div></div>${tag(['Laravel','Next.js','Node.js','WordPress'])}</article>`+
+svc.slice(2).map((x,i)=>{const e=extra[i+2];return `<article class="tile">${fx}<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I[e[0]]}</svg></div><h3>${x[3]}</h3><p>${x[4]}</p>${tag(e[1])}</article>`}).join('');
+
+
+const start=2010,end=2027,span=end-start,M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const num=d=>d==='now'?end:+d.slice(0,4)+(d.length>4?(+d.slice(5)-1)/12:0), fm=d=>d==='now'?'now':d.length===4?d:M[+d.slice(5)-1]+' '+d.slice(0,4);
+const jobs=[
+ ["Fiverr","Freelance web developer · remote","2019-01","now",["150+ projects: web apps, AI chatbots and AI features for SaaS products","Laravel apps, REST APIs, WordPress, HighLevel and ClickFunnels","Landing pages, dashboards and automation workflows"],"https://www.fiverr.com/aincoder"],
+ ["Upwork","Freelance full stack & AI developer · remote","2023","now",["Full stack, AI and HighLevel coding work for remote clients","Currently less active on Upwork"],"https://www.upwork.com/freelancers/~017bdb56630551512b"],
+ ["autoPatient","Software engineer · healthcare marketing SaaS","2024-06","2025-04",["Custom booking widgets and landing pages","REST API integrations and real-time features with Socket.io","Backend services in AdonisJS"]],
+ ["ClikView","Senior software engineer · video platform","2023-02","2024-05",["Video uploading, resolution conversion and playback optimization in custom PHP","Faster, smoother video module"]],
+ ["HighLevel","Full stack engineer · marketing automation platform","2021-07","2022-09",["Calendar and scheduling features in Vue.js, Vuex, TypeScript, Express and Firebase","Improved calendar performance and reliability","Worked with backend and product teams on end-to-end delivery"]],
+ ["Super Star BD","Software engineer","2017-11","2019-10",["Built and launched the company website in WordPress","Custom themes and plugins, SEO-friendly and mobile responsive"]],
+ ["FingerTech IT","Software engineer · Dhaka","2015-09","2017-04",["Landing pages and sales funnels with React and WordPress"]],
+ ["Next Generation IT","Intern software engineer","2013-03","2014-08",["Internal tools and client projects in Laravel and WordPress"]],
+ ["Upwork","Premium web developer · remote","2010-11","2019-05",["Custom full stack work in PHP, Laravel, Vue.js and WordPress","High client retention and performance scores"]]
+];
+const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0').slice(0,7)};
+$('log').innerHTML=jobs.map((j,i)=>{const a=num(j[2]),b=num(j[3]);
+ return `<div class="cm${i?'':' head'}"><div class="dot"></div><div>
+ <div class="meta"><span class="hash">${hash(j[0])}</span>${i?'':'<span class="ref">HEAD → main</span>'}<span>${fm(j[2])} – ${fm(j[3])}</span>${j[5]?`<a class="plink" href="${j[5]}" target="_blank" rel="noopener">view profile ↗</a>`:''}</div>
+ <h3>${j[0]} <em>· ${j[1]}</em></h3><ul>${j[4].map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="span" aria-hidden="true"><i style="left:${((a-start)/span*100).toFixed(1)}%;width:${Math.max((b-a)/span*100,2).toFixed(1)}%"></i></div></div></div>`}).join('');
+
+const sk={"ai_llm":["OpenAI API","Claude API","RAG chatbots","AI search","Document processing","Python","FastAPI"],
+ "frontend":["React","Next.js","TypeScript","Vue.js","Nuxt.js","Tailwind CSS"],
+ "backend":["Node.js","Express","AdonisJS","Laravel","PHP","REST APIs","API integrations","Socket.io","BullMQ"],
+ "mobile":["React Native"],
+ "data":["PostgreSQL","MySQL","SQLite","MongoDB","PlanetScale","Firebase"],
+ "devops":["Git","Docker","Vercel","Netlify","Cloudflare"],
+ "integrations":["Stripe","Twilio","HighLevel","MobiMed","n8n","Zapier"],
+ "cms":["WordPress","WooCommerce","Shopify"]};
+{const ent=Object.entries(sk),L=['{',...ent.map(([k,v],i)=>`  <span class="v">"${k}"</span>: [${v.map(x=>`<span class="s">"${x}"</span>`).join(', ')}]${i<ent.length-1?',':''}`),'}'];
+$('json').innerHTML=L.map((l,i)=>`<span class="ln rv" style="--i:${i}">${l}</span>`).join('\n')}
+
+const BRAINTRUST="",FACEBOOK="https://www.facebook.com/nerob24";
+const links=[["whatsapp","wa.link/ua5c1d","https://wa.link/ua5c1d"],["arc","arc.dev/@ain477","https://arc.dev/@ain477"],["braintrust","usebraintrust.com",BRAINTRUST],["upwork","upwork.com/freelancers/~017bdb…","https://www.upwork.com/freelancers/~017bdb56630551512b"],["fiverr","fiverr.com/aincoder","https://www.fiverr.com/aincoder"],["linkedin","linkedin.com/in/ain477","https://www.linkedin.com/in/ain477"],["github","github.com/Ain477","https://github.com/Ain477"],["facebook","facebook.com/nerob24",FACEBOOK]].filter(l=>l[2]);
+$('links').innerHTML='<span class="c"># ./contact.sh --all</span>'+links.map(l=>`<div class="row"><span class="s">✓</span><span class="n" style="min-width:6em">${l[0]}</span>${l[2]?`<a href="${l[2]}" target="_blank" rel="noopener">${l[1]} ↗</a>`:'<span class="y">TODO: add profile link</span>'}</div>`).join('');
+
+
+const rmore=$('rmore');rmore.addEventListener('click',()=>{const g=$('rgrid'),open=g.classList.toggle('all');rmore.setAttribute('aria-expanded',open);rmore.textContent=open?'show fewer reviews':'show all 15 reviews'});
+const out=$('out'),cmd=$('cmd');
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const go=id=>{document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const C={
+ help:()=>'commands:\n  about       who I am\n  services    what I build\n  projects    what I shipped\n  reviews     what clients say\n  experience  where I worked\n  skills      my stack\n  contact     how to reach me\n  resume      download my resume (PDF)\n  clear       clear the screen',
+ about:()=>'Full stack & AI developer, 10+ years. Over a year as a full stack\nengineer at HighLevel. 150+ freelance projects. I work US business hours\nand can adjust if needed.',
+ services:()=>(go('services'),svc.map(s=>'- '+s[3]).join('\n')),
+ projects:()=>(go('projects'),'fxpeek       currency converter browser extension · 1.18K+ users · getfxpeek.com\nautopatient  healthcare marketing SaaS · software engineer 2024–25 · autopatient.com\ndermacare    GoHighLevel + MobiMed custom integration · dermacare.at\ndr-last      MobiMed patients synced to the phone system · dr-last.de\ndevtagger    component tagging plugin for Vite and Next.js\ndevhost      local domains over HTTPS on macOS, via Homebrew'),
+ reviews:()=>(go('reviews'),'4.8/5 average from 122 Fiverr reviews, plus 5.0 reviews on Upwork\n"The automation work he completed on our funnel and webinar process is priceless."\nmore: fiverr.com/aincoder'),
+ experience:()=>(go('experience'),jobs.map(j=>`${fm(j[2]).padEnd(9)} ${j[0]}`).join('\n')),
+ skills:()=>(go('skills'),Object.entries(sk).map(([k,v])=>`${k.padEnd(13)}${v.slice(0,4).join(', ')}`).join('\n')),
+ contact:()=>(go('contact'),[...links.slice(0,1).map(l=>l[0].padEnd(10)+l[2].replace(/^https:\/\//,'')),'schedule  calendar.app.google/KUWabADGgKLmZuZp6',...links.slice(1).map(l=>l[0].padEnd(10)+l[2].replace(/^https:\/\/(www\.)?/,''))].join('\n')),
+ resume:()=>{const a=document.createElement('a');a.href='Al-Amin-Islam-Nerob-Resume.pdf';a.download='';a.className='btn dl';document.body.append(a);a.click();a.remove();return 'downloading Al-Amin-Islam-Nerob-Resume.pdf ...'},
+ whoami:()=>'Al-Amin Islam Nerob',
+ sudo:()=>'nice try. hire me instead: type "contact"'
+};
+const run=raw=>{const c=raw.trim().toLowerCase().split(/\s+/)[0]||'';
+ if(c==='clear'){out.innerHTML='';return}
+ const r=C[c]?C[c]():c?`command not found: ${c}. try "help"`:'';
+ out.innerHTML+=`\n<span class="p">alamin</span>${esc(raw)}\n${esc(r)}\n`;out.scrollTop=out.scrollHeight};
+$('form').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value=''});
+$('quick').innerHTML=['help','about','projects','contact'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
+
+
+// motion
+const html=document.documentElement,moving=html.classList.contains('anim');
+const groups={readme:'.hi,#name,.role,.lead,.cta,.flags,.stage',services:'.h2,.intro,.tile',projects:'.h2,.intro,.proj',reviews:'.h2,.intro,.rstat,.rvw',experience:'.h2,.intro',skills:'.h2,.intro,.cert',contact:'.h2,.lead,.wa,.mail,.sh>span,.sh .row'};
+for(const [id,sel] of Object.entries(groups))document.querySelectorAll(`#${id} :is(${sel})`).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',i)});
+document.querySelectorAll('.cm').forEach((el,i)=>el.style.setProperty('--i',i));
+const count=el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',t0=performance.now(),dur=1400;
+ const step=t=>{const k=Math.min((t-t0)/dur,1),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const scramble=el=>{const final=el.textContent,ch='!<>-_\\/[]{}=+*^?#01',t0=performance.now(),dur=1100;
+ const step=t=>{const k=Math.min((t-t0)/dur,1),n=Math.floor(final.length*k);
+  el.textContent=final.slice(0,n)+[...final.slice(n)].map(c=>c===' '?' ':ch[Math.floor(Math.random()*ch.length)]).join('');
+  if(k<1)requestAnimationFrame(step);else el.textContent=final};requestAnimationFrame(step)};
+const typeIntro=()=>{const steps=[['whoami','Al-Amin Islam Nerob · full stack & AI developer · Dhaka, Bangladesh'],['cat stack.txt','React · Next.js · TypeScript · Node.js · Laravel · Python · React Native'],['ls ./ships','ai-chatbots  ai-for-saas  ai-agents  ai-app-fixes  saas-mvps  mobile-apps  web-apps']];
+ out.innerHTML='';let si=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ (async()=>{await wait(500);for(const [c,o] of steps){const line=document.createElement('span');line.innerHTML=(si++?'\n':'')+'<span class="p">alamin</span>';out.append(line);
+  for(const k of c){line.append(k);await wait(45+Math.random()*50)}await wait(250);line.append('\n'+o+'\n');await wait(350)}
+  const tip=document.createElement('span');tip.className='c';tip.textContent='\n# type "help" or tap a command below\n';out.append(tip)})()};
+const done=new Set();
+const fire=id=>{if(done.has(id))return;done.add(id);
+ if(id==='readme'){scramble($('name'));typeIntro();document.querySelectorAll('#readme [data-to]').forEach(el=>setTimeout(()=>count(el),600))}
+ if(id==='services')setTimeout(()=>document.querySelectorAll('.tile').forEach(t=>t.classList.add('settled')),1800);
+ if(id==='reviews')document.querySelectorAll('#reviews [data-to]').forEach(el=>setTimeout(()=>count(el),300));
+ if(id==='skills')document.querySelectorAll('#skills [data-to]').forEach(el=>setTimeout(()=>count(el),300))};
+if(moving){const seen=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');fire(en.target.id);seen.unobserve(en.target)}},{threshold:.12});
+ document.querySelectorAll('section.file').forEach(s=>seen.observe(s))}
+const prog=$('prog');let tick=0;
+addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'})},{passive:true});
+
+// ---- 3D: background landscape, hero globe, tilting cards ----
+const still=!moving;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let mX=0,mY=0,tX=0,tY=0;
+addEventListener('pointermove',e=>{tX=e.clientX/innerWidth-.5;tY=e.clientY/innerHeight-.5},{passive:true});
+const fit=(c,w,h)=>{const d=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return g};
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const GRN=[126,231,135],BLU=[121,192,255];
+
+// background: a wave field of points seen in perspective
+const bg=$('bg');let bgG,BW,BH;
+const sizeBg=()=>{BW=innerWidth;BH=innerHeight;bgG=fit(bg,BW,BH)};sizeBg();addEventListener('resize',sizeBg);
+const COLS=96,ROWS=46,GAP=.5,DEPTH=ROWS*GAP;
+const STARS=Array.from({length:140},()=>[Math.random(),Math.random()*.62,.2+Math.random()*.8]);
+const drawBg=t=>{const g=bgG;g.clearRect(0,0,BW,BH);
+ for(const st of STARS){const px=((st[0]+mX*.04*st[2]+t*.000004*st[2])%1+1)%1*BW,py=(st[1]+mY*.03*st[2])*BH,tw=.35+.35*Math.sin(t*.0012+st[0]*40);g.fillStyle=`rgba(200,230,255,${(tw*st[2]*.7).toFixed(3)})`;g.fillRect(px,py,st[2]*1.6,st[2]*1.6)}
+ const yaw=mX*.35,cy=Math.cos(yaw),sy=Math.sin(yaw),camH=2.6-mY*.8,hz=BH*.42,f=Math.max(BW,BH)*.55,tm=t*.00045,sc=scrollY*.0012;
+ for(let j=ROWS-1;j>=0;j--){for(let i=0;i<COLS;i++){
+  const x=(i-COLS/2)*GAP,z0=j*GAP;
+  const y=Math.sin(x*.32+tm*2.1+sc)*.34+Math.cos(z0*.38-tm*1.6)*.42+Math.sin((x+z0)*.18+tm)*.25;
+  const zc=z0-DEPTH/2,X=x*cy-zc*sy,Z=x*sy+zc*cy+DEPTH/2+2.2;if(Z<.6)continue;
+  const s=f/Z,px=BW/2+X*s,py=hz+(camH-y)*s;if(px<-4||px>BW+4||py<-4||py>BH+4)continue;
+  const near=1-Math.min((Z-2.2)/(DEPTH+1),1),edge=1-Math.min(Math.abs(X)/(COLS*GAP*.55),1);
+  const a=(.1+.75*near)*(.35+.65*edge)*(.55+.45*(y+1)/2);if(a<.02)continue;
+  const c=mix(BLU,GRN,Math.min(Math.max((y+.9)/1.8,0),1));const r=Math.max(.8,s*.05);
+  g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;g.fillRect(px-r/2,py-r/2,r,r)}}};
+
+// hero: a rotating globe of points with two orbit rings
+const orb=$('orb');let oG,OS=0;
+const sizeOrb=()=>{OS=orb.offsetWidth||520;oG=fit(orb,OS,OS)};sizeOrb();addEventListener('resize',sizeOrb);
+const N=760,PTS=[];for(let k=0;k<N;k++){const yy=1-2*(k+.5)/N,r=Math.sqrt(1-yy*yy),th=k*2.399963;PTS.push([Math.cos(th)*r,yy,Math.sin(th)*r])}
+const ring=(tilt,n)=>Array.from({length:n},(_,k)=>{const a=k/n*Math.PI*2;return [Math.cos(a)*1.42,Math.sin(a)*1.42*Math.sin(tilt),Math.sin(a)*1.42*Math.cos(tilt)]});
+const R1=ring(.38,140),R2=ring(-.9,140);
+let spin=0,orbOn=true;
+const drawOrb=t=>{if(!orbOn||!OS)return;const g=oG;g.clearRect(0,0,OS,OS);
+ spin+=still?0:.0032;const ay=spin+mX*1.1,ax=-.32+mY*.7,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax);
+ const R=OS*.3,cx=OS/2,cyy=OS/2,cam=3.4;
+ const proj=p=>{let x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1]*cb-z*sb;z=p[1]*sb+z*cb;const s=cam/(cam-z);return [cx+x*R*s,cyy-y*R*s,z,s]};
+ const dot=(p,base,size,col)=>{const q=proj(p),d=(q[2]+1.45)/2.9,a=base*(.18+.82*d*d),r=size*q[3]*(.6+d);g.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${a.toFixed(3)})`;g.beginPath();g.arc(q[0],q[1],r,0,6.283);g.fill()};
+ for(const p of R1)dot(p,.5,.9,BLU);
+ for(const p of PTS)dot(p,.95,1.25,mix(BLU,GRN,(p[1]+1)/2));
+ for(const p of R2)dot(p,.45,.8,GRN);
+ const sat=(rr,ph,col)=>{const k=Math.floor(((t*.00012+ph)%1)*rr.length);dot(rr[k],1,3.2,col)};
+ if(!still){sat(R1,0,GRN);sat(R2,.5,BLU)}};
+
+let last=0;const loop=t=>{mX+=(tX-mX)*.045;mY+=(tY-mY)*.045;if(t-last>30){drawBg(t);drawOrb(t);last=t}if(!still)requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{orbOn=es[0].isIntersecting},{rootMargin:'100px'}).observe(orb);
+
+// terminal leans toward the pointer
+const term=document.querySelector('.term'),hero=$('readme');
+if(fine&&moving){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;term.style.setProperty('--try',(px*10).toFixed(2)+'deg');term.style.setProperty('--trx',(-py*8).toFixed(2)+'deg')});
+ hero.addEventListener('pointerleave',()=>{term.style.setProperty('--try','0deg');term.style.setProperty('--trx','0deg')})}
+
+// service cards tilt in 3D with light following the pointer
+document.querySelectorAll('.tile').forEach(t=>{const big=t.classList.contains('big'),amp=big?5:10;
+ t.addEventListener('pointerenter',()=>{if(fine&&moving)t.classList.add('tilting')});
+ t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  t.style.setProperty('--x',(px*100).toFixed(1)+'%');t.style.setProperty('--y',(py*100).toFixed(1)+'%');
+  if(fine&&moving){t.style.setProperty('--ry',((px-.5)*amp).toFixed(2)+'deg');t.style.setProperty('--rx',((.5-py)*amp*.8).toFixed(2)+'deg')}});
+ t.addEventListener('pointerleave',()=>{t.classList.remove('tilting');t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')})});
+
+window.__ok=true;
+
+const navLinks=[...document.querySelectorAll('#tree a:not([data-sub]),#tabs a')];
+const watcher=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.file').forEach(s=>watcher.observe(s));
+}
+</script>
+<div class="fab" id="fab">
+  <a class="f-wa" href="https://wa.link/ua5c1d" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>chat on WhatsApp</span></a>
+  <a class="f-bk" href="https://calendar.app.google/KUWabADGgKLmZuZp6" target="_blank" rel="noopener" aria-label="Schedule a call"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg><span>schedule a call</span></a>
+</div>
+<script>(()=>{const f=document.getElementById('fab'),c=document.getElementById('contact');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('off',e[0].isIntersecting),{threshold:.25}).observe(c)})();</script>
+<script>(()=>{const F='Al-Amin-Islam-Nerob-Resume.pdf';let dl=null;const c=window.claude;if(c&&typeof c.use==='function'){c.use('downloads').then(d=>{dl=d}).catch(()=>{})}
+async function save(){try{const r=await fetch(F);const b=await r.blob();try{await dl.save({filename:F,data:b})}catch(e){await dl.save({filename:F,data:new Uint8Array(await b.arrayBuffer())})}}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('a.btn.dl,a.tbdl'):null;if(!a||!dl)return;e.preventDefault();save()});})();</script>
+</body>
+</html>
