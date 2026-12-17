@@ -1,6 +1,6 @@
 # Al-Amin Islam Nerob · Portfolio
 
-**Live site: [ain477.github.io](https://ain477.github.io)**
+**Live site: [itsain.dev](https://itsain.dev)**
 
 Personal portfolio of Al-Amin Islam Nerob, a full stack and AI developer. I build web apps and put AI to work inside them: chatbots that answer from your own documents, OpenAI and Claude features for existing SaaS products, and full stack apps in React, Next.js, Node.js, Laravel and Python.
 
@@ -19,7 +19,7 @@ Personal portfolio of Al-Amin Islam Nerob, a full stack and AI developer. I buil
 - Plain HTML, CSS and JavaScript in a single `index.html`, with no build step
 - A code editor style layout with a 3D particle background on `<canvas>`
 - JetBrains Mono and Inter from Google Fonts
-- Hosted on GitHub Pages
+- Hosted on GitHub Pages at the custom domain itsain.dev
 
 ## Run it locally
 
