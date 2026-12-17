@@ -8,7 +8,7 @@ Personal portfolio of Al-Amin Islam Nerob, a full stack and AI developer. I buil
 
 - **README.md:** intro, quick stats and an interactive terminal (try `help`, `about`, `projects`, `contact`, `resume`)
 - **services.ts:** what I build, from AI chatbots and AI agents to SaaS MVPs, mobile and desktop apps
-- **projects/:** FxPeek, autoPatient, Dermacare, Dr. Jasmin Last, devtagger and devhost
+- **projects/:** FxPeek, DriveRoute, autoPatient, Dermacare, Dr. Jasmin Last, devtagger and devhost
 - **reviews.md:** client reviews from Fiverr and Upwork
 - **experience.log:** my work history, drawn as a git log
 - **skills.json:** the tools I use every week
@@ -37,6 +37,7 @@ Then open http://localhost:8080.
 | --- | --- |
 | `index.html` | The whole site |
 | `*-shot.jpg` | Project screenshots |
+| `driveroute-demo.mp4` | DriveRoute demo video |
 | `Al-Amin-Islam-Nerob-Resume.pdf` | My resume, downloadable from the site |
 | `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Site icons |
 

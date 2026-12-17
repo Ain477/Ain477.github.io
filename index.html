@@ -150,6 +150,7 @@ html.anim .tile.rv.settled{transition-delay:0s}
 .proj{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,13,17,.55)}
 .proj>div:last-child{display:flex;flex-direction:column;flex:1}
 .proj .btn{align-self:flex-start;margin-top:auto;min-height:36px;padding:0 14px;font-size:13px}
+.proj .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.proj .acts .btn{margin-top:0}
 .stk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .stk span{font:12px/1 var(--mono);color:var(--green);background:#07090c;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .tab span+span{color:var(--dim)}.tab span+span::after{display:none}
@@ -275,6 +276,7 @@ html.anim .side-card .s{animation:blink 2s ease-in-out infinite}
       <a href="#services"><b class="y">ts</b>services.ts</a>
       <a href="#projects"><b class="n">▸</b>projects/</a>
       <a href="#fxpeek" class="sub" data-sub><b class="s">md</b>fxpeek.md</a>
+      <a href="#driveroute" class="sub" data-sub><b class="s">md</b>driveroute.md</a>
       <a href="#autopatient" class="sub" data-sub><b class="s">md</b>autopatient.md</a>
       <a href="#dermacare" class="sub" data-sub><b class="s">md</b>dermacare.md</a>
       <a href="#drlast" class="sub" data-sub><b class="s">md</b>dr-last.md</a>
@@ -336,10 +338,10 @@ ai-chatbots  ai-for-saas  ai-agents  ai-app-fixes  saas-mvps  mobile-apps  web-a
     </section>
 
     <section class="file" id="projects">
-      <div class="tab"><span>projects/fxpeek.md</span><span>projects/autopatient.md</span><span>projects/dermacare.md</span><span>projects/dr-last.md</span><span>projects/devtagger.md</span><span>projects/devhost.md</span></div>
+      <div class="tab"><span>projects/fxpeek.md</span><span>projects/driveroute.md</span><span>projects/autopatient.md</span><span>projects/dermacare.md</span><span>projects/dr-last.md</span><span>projects/devtagger.md</span><span>projects/devhost.md</span></div>
       <div class="body">
         <h2 class="h2">projects<span class="c">/</span></h2>
-        <p class="intro">A product I built and own, a SaaS product I worked on as an engineer, custom integrations for two clinics, and two developer tools I made.</p>
+        <p class="intro">Two products I built and own, a SaaS product I worked on as an engineer, custom integrations for two clinics, and two developer tools I made.</p>
         <div class="plist">
         <article class="proj" id="fxpeek">
           <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">getfxpeek.com</span></div>
@@ -351,6 +353,18 @@ ai-chatbots  ai-for-saas  ai-agents  ai-app-fixes  saas-mvps  mobile-apps  web-a
             <ul><li>Hover to see the rate, or highlight any number to convert it</li><li>Conversion runs on the device, with no page addresses sent anywhere</li><li>Free tier plus a one-time Pro unlock</li></ul>
 <div class="stk" aria-label="Tech stack"><span>TypeScript</span><span>React</span><span>WXT</span><span>Tailwind CSS</span><span>Cloudflare</span></div>
             <a class="btn go" href="https://getfxpeek.com" target="_blank" rel="noopener">open getfxpeek.com ↗</a>
+          </div>
+        </article>
+        <article class="proj" id="driveroute">
+          <div class="shot"><div class="t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">driveroute · fuel route planner</span></div>
+            <a href="driveroute-demo.mp4" target="_blank" rel="noopener" aria-label="Watch the DriveRoute demo video"><img src="driveroute-shot.jpg" alt="DriveRoute planning a truck trip from New York to Los Angeles, with the route and its fuel stops on a map" width="1280" height="720" loading="lazy"></a></div>
+          <div>
+            <span class="mono s">own project · 2026</span>
+            <h3>DriveRoute: fuel stop planner for trucks</h3>
+            <p>Give DriveRoute a start and a finish anywhere in the USA and it plans the driving route and the cheapest fuel stops for a truck with a 50-gallon tank, then shows the trip on an interactive map with the total fuel cost.</p>
+            <ul><li>Picks stops by price, counting the fuel burned on each detour</li><li>Map planner with address search, plus a REST API with Swagger docs</li><li>Runs as a Docker container on Cloudflare</li></ul>
+<div class="stk" aria-label="Tech stack"><span>Python</span><span>Django</span><span>React</span><span>MUI</span><span>Leaflet</span><span>OpenRouteService</span><span>Docker</span><span>Cloudflare Containers</span></div>
+            <div class="acts"><a class="btn go" href="driveroute-demo.mp4" target="_blank" rel="noopener">watch the demo ↗</a><a class="btn" href="https://github.com/Ain477/driveroute" target="_blank" rel="noopener">view code ↗</a></div>
           </div>
         </article>
         <article class="proj" id="autopatient">
@@ -570,7 +584,7 @@ const C={
  help:()=>'commands:\n  about       who I am\n  services    what I build\n  projects    what I shipped\n  reviews     what clients say\n  experience  where I worked\n  skills      my stack\n  contact     how to reach me\n  resume      download my resume (PDF)\n  clear       clear the screen',
  about:()=>'Full stack & AI developer, 10+ years. Over a year as a full stack\nengineer at HighLevel. 150+ freelance projects. I work US business hours\nand can adjust if needed.',
  services:()=>(go('services'),svc.map(s=>'- '+s[3]).join('\n')),
- projects:()=>(go('projects'),'fxpeek       currency converter browser extension · 1.18K+ users · getfxpeek.com\nautopatient  healthcare marketing SaaS · software engineer 2024–25 · autopatient.com\ndermacare    GoHighLevel + MobiMed custom integration · dermacare.at\ndr-last      MobiMed patients synced to the phone system · dr-last.de\ndevtagger    component tagging plugin for Vite and Next.js\ndevhost      local domains over HTTPS on macOS, via Homebrew'),
+ projects:()=>(go('projects'),'fxpeek       currency converter browser extension · 1.18K+ users · getfxpeek.com\ndriveroute   fuel stop planner for trucks · Django + React · github.com/Ain477/driveroute\nautopatient  healthcare marketing SaaS · software engineer 2024–25 · autopatient.com\ndermacare    GoHighLevel + MobiMed custom integration · dermacare.at\ndr-last      MobiMed patients synced to the phone system · dr-last.de\ndevtagger    component tagging plugin for Vite and Next.js\ndevhost      local domains over HTTPS on macOS, via Homebrew'),
  reviews:()=>(go('reviews'),'4.8/5 average from 122 Fiverr reviews, plus 5.0 reviews on Upwork\n"The automation work he completed on our funnel and webinar process is priceless."\nmore: fiverr.com/aincoder'),
  experience:()=>(go('experience'),jobs.map(j=>`${fm(j[2]).padEnd(9)} ${j[0]}`).join('\n')),
  skills:()=>(go('skills'),Object.entries(sk).map(([k,v])=>`${k.padEnd(13)}${v.slice(0,4).join(', ')}`).join('\n')),
